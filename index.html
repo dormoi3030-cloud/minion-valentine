@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minion Valentine 💛</title>
+
+<style>
+body {
+margin: 0;
+height: 100vh;
+background: radial-gradient(circle, #1a1a1a, #000);
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: Arial, sans-serif;
+overflow: hidden;
+}
+
+.card {
+background: white;
+width: 320px;
+padding: 20px;
+border-radius: 20px;
+text-align: center;
+box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+z-index: 2;
+}
+
+img {
+width: 100%;
+max-height: 220px;
+object-fit: contain;
+margin-bottom: 15px;
+}
+
+h2 {
+margin: 10px 0 20px;
+}
+
+.buttons {
+display: flex;
+justify-content: center;
+gap: 15px;
+position: relative;
+}
+
+button {
+padding: 10px 22px;
+border: none;
+border-radius: 20px;
+font-size: 16px;
+cursor: pointer;
+}
+
+#yes {
+background: #ff5c8a;
+color: white;
+}
+
+#no {
+background: #ccc;
+position: relative;
+}
+
+canvas {
+position: fixed;
+top: 0;
+left: 0;
+pointer-events: none;
+z-index: 1;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card">
+<img src="minion.gif" alt="Minion Valentine">
+<h2>Would you be my Valentine? 💛</h2>
+
+<div class="buttons">
+<button id="yes" onclick="yesClick()">Yes</button>
+<button id="no" onmouseover="moveNo()">No</button>
+</div>
+</div>
+
+<script>
+/* Botón NO se mueve */
+function moveNo() {
+const btn = document.getElementById("no");
+btn.style.position = "absolute";
+btn.style.left = Math.random() * 250 + "px";
+btn.style.top = Math.random() * 250 + "px";
+}
+
+/* CONFETI */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confettiPieces = [];
+
+function launchConfetti() {
+confettiPieces = [];
+for (let i = 0; i < 150; i++) {
+confettiPieces.push({
+x: Math.random() * canvas.width,
+y: Math.random() * canvas.height - canvas.height,
+r: Math.random() * 6 + 4,
+d: Math.random() * 150,
+color: `hsl(${Math.random() * 360}, 100%, 50%)`,
+tilt: Math.random() * 10 - 10
+});
+}
+requestAnimationFrame(drawConfetti);
+}
+
+function drawConfetti() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+confettiPieces.forEach(p => {
+ctx.beginPath();
+ctx.fillStyle = p.color;
+ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+ctx.fill();
+p.y += Math.cos(p.d) + 3;
+});
+requestAnimationFrame(drawConfetti);
+}
+
+/* CLICK YES */
+function yesClick() {
+launchConfetti();
+
+const audio = new Audio("harry.mp3");
+audio.play();
+
+document.body.innerHTML = `
+<div style="
+color:white;
+font-size:26px;
+text-align:center;
+font-family:Arial;
+">
+💕 sabía que dirías que sí preciosa 😘 💕
+</div>
+`;
+}
+</script>
+
+</body>
+</html>
